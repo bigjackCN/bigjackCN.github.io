@@ -1,0 +1,56 @@
+:root {
+  --bg: #f7f6f3; --panel: #fff; --panel-2: #f2f1ed; --text: #282923;
+  --muted: #77796f; --border: #e6e4dd; --accent: #516b55; --accent-soft: #edf2ec;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #1c1e1b; --panel: #252823; --panel-2: #2e322c; --text: #e7e8e2;
+  --muted: #a0a49a; --border: #3a3e37; --accent: #a5c2a4; --accent-soft: #303a30;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+button, input, textarea { font: inherit; }
+.topbar { min-height: 58px; padding: 10px 4vw; display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--panel); border-bottom: 1px solid var(--border); }
+.tb-group { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.back { color: var(--muted); text-decoration: none; font-size: 13px; }
+.back:hover { color: var(--text); }
+.brand { font-weight: 650; letter-spacing: .01em; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.timer-group { gap: 12px; }
+.timer { min-width: 72px; color: var(--accent); font-variant-numeric: tabular-nums; font-size: 21px; font-weight: 700; letter-spacing: .03em; }
+.timer.is-low { color: #bf563d; }
+.btn { border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; background: var(--panel); color: var(--text); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.practice { width: min(1320px, 92vw); margin: 42px auto 28px; }
+.intro { margin-bottom: 26px; }
+.eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .14em; }
+h1 { margin: 0 0 7px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 42px); font-weight: 500; letter-spacing: -.025em; }
+.intro > p:last-child { margin: 0; color: var(--muted); }
+.essay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.essay-card { display: flex; flex-direction: column; min-width: 0; min-height: min(66vh, 700px); padding: 18px 20px 13px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 26px rgb(34 37 29 / 3%); }
+.essay-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-weight: 650; }
+.task-tag { color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 3px 9px; font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+.topic { width: 100%; min-height: 108px; padding: 11px 12px; resize: vertical; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; outline: none; line-height: 1.55; }
+.topic:focus, .essay:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
+.topic::placeholder, .essay::placeholder { color: var(--muted); opacity: .75; }
+.essay { flex: 1; width: 100%; min-height: 320px; margin-top: 14px; padding: 15px 2px; resize: vertical; color: var(--text); background: transparent; border: 0; border-top: 1px solid var(--border); outline: none; font: 16px/1.8 Georgia, "Times New Roman", serif; }
+.essay:focus { box-shadow: none; }
+.essay:disabled { opacity: .55; cursor: not-allowed; }
+.essay-footer { display: flex; justify-content: space-between; padding-top: 10px; color: var(--muted); border-top: 1px solid var(--border); font-size: 12px; }
+.essay-footer output { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.privacy-note { margin: 14px 2px; color: var(--muted); font-size: 12px; }
+@media (max-width: 760px) {
+  .topbar { padding-inline: 4vw; align-items: flex-start; }
+  .timer-group { justify-content: flex-end; gap: 8px; }
+  #timer-label { display: none; }
+  .practice { margin-top: 30px; }
+  .essay-grid { grid-template-columns: 1fr; }
+  .essay-card { min-height: 60vh; }
+}
+@media (max-width: 430px) {
+  .topbar { flex-direction: column; }
+  .timer-group { width: 100%; justify-content: space-between; }
+}

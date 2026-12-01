@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A quiet, timed IELTS Writing practice space with two essays and word counts.">
+<meta name="robots" content="noindex">
+<title>IELTS Writing</title>
+<script>
+  try {
+    var t = localStorage.getItem('pref-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="ielts-writing.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-group">
+    <a class="back" href="/" title="Back to the site">&larr; 黄人日记</a>
+    <span class="brand">IELTS Writing</span>
+  </div>
+  <div class="tb-group timer-group" aria-live="polite">
+    <span id="timer-label" class="muted small">Enter both topics to begin</span>
+    <time id="timer" class="timer" aria-label="Time remaining">60:00</time>
+    <button id="btn-download" class="btn" type="button">Download .txt</button>
+    <button id="btn-reset" class="btn" type="button">Reset test</button>
+  </div>
+</header>
+
+<main class="practice">
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">IELTS ACADEMIC · WRITING</p>
+    <h1 id="page-title">Your writing test</h1>
+    <p>Enter both topics when you’re ready. Your 60-minute test starts as soon as both are filled in.</p>
+  </section>
+
+  <section class="essay-grid" aria-label="Essay writing areas">
+    <article class="essay-card">
+      <div class="essay-heading"><label for="topic-one">Essay 1 topic</label><span class="task-tag">TASK 1</span></div>
+      <textarea id="topic-one" class="topic" rows="4" autocomplete="off" placeholder="Enter your essay topic" aria-label="Essay 1 topic" spellcheck="true"></textarea>
+      <textarea id="essay-one" class="essay" placeholder="Write your response here…" aria-label="Essay 1 response" spellcheck="true" disabled></textarea>
+      <footer class="essay-footer"><span>Word count</span><output id="count-one" for="essay-one">0</output></footer>
+    </article>
+
+    <article class="essay-card">
+      <div class="essay-heading"><label for="topic-two">Essay 2 topic</label><span class="task-tag">TASK 2</span></div>
+      <textarea id="topic-two" class="topic" rows="4" autocomplete="off" placeholder="Enter your essay topic" aria-label="Essay 2 topic" spellcheck="true"></textarea>
+      <textarea id="essay-two" class="essay" placeholder="Write your response here…" aria-label="Essay 2 response" spellcheck="true" disabled></textarea>
+      <footer class="essay-footer"><span>Word count</span><output id="count-two" for="essay-two">0</output></footer>
+    </article>
+  </section>
+  <p class="privacy-note">Your topics and writing are saved in this browser only.</p>
+</main>
+
+<script src="ielts-writing.js?v=1"></script>
+</body>
+</html>

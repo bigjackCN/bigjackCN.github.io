@@ -23,6 +23,14 @@
   fields.essayOne.value = state.essayOne || '';
   fields.essayTwo.value = state.essayTwo || '';
 
+  function fitTopic(field) {
+    field.style.height = 'auto';
+    field.style.height = Math.max(74, field.scrollHeight) + 'px';
+  }
+
+  fitTopic(fields.topicOne);
+  fitTopic(fields.topicTwo);
+
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
@@ -79,6 +87,9 @@
   [fields.topicOne, fields.topicTwo, fields.essayOne, fields.essayTwo].forEach(function (field) {
     field.addEventListener('input', sync);
   });
+  [fields.topicOne, fields.topicTwo].forEach(function (field) {
+    field.addEventListener('input', function () { fitTopic(field); });
+  });
 
   document.getElementById('btn-download').addEventListener('click', function () {
     sync();
@@ -116,6 +127,8 @@
     state = { topicOne: '', topicTwo: '', essayOne: '', essayTwo: '', startedAt: null, deadline: null, finished: false };
     fields.topicOne.value = '';
     fields.topicTwo.value = '';
+    fitTopic(fields.topicOne);
+    fitTopic(fields.topicTwo);
     fields.essayOne.value = '';
     fields.essayTwo.value = '';
     timer.classList.remove('is-low');
